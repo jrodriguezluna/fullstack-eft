@@ -1,11 +1,13 @@
 import { useParams } from 'react-router-dom'
-import { productos, precioCLP } from '../data/productos'
+import { useProducto, precioCLP } from '../data/productos'
 import { useCarrito } from '../context/CarritoContext'
 
 export default function Detalle() {
   const { codigo } = useParams()
   const { cambiar } = useCarrito()
-  const p = productos.find((x) => x.codigo === codigo)
+  const { producto: p, cargando } = useProducto(codigo)
+
+  if (cargando) return <p>Cargando…</p>
   if (!p) return <p>Producto no encontrado.</p>
   return (
     <div className="row g-4">
