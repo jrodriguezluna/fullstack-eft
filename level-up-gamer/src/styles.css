@@ -1,0 +1,10 @@
+:root { --morado: #2b1a5c; --amarillo: #ffcc33; }
+body { background: #f3f4fb; }
+h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
+.navbar, footer, .hero { background: var(--morado); color: #fff; }
+.btn-gamer { background: var(--amarillo); color: var(--morado); font-weight: 700; }
+.btn-gamer:hover { background: #ffd95c; }
+.card img { aspect-ratio: 4/3; object-fit: cover; }
+.card a img { transition: transform .2s; }
+.card a:hover img { transform: scale(1.03); }
+.card { overflow: hidden; }
