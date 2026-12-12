@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../context/AuthContext'
 import PanelAcceso from '../components/PanelAcceso'
@@ -9,6 +9,8 @@ const googleActivo = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
 export default function Login() {
   const { login, loginGoogle } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const destino = location.state?.desde || '/' // vuelve a la página desde donde llegó
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -20,7 +22,7 @@ export default function Login() {
     setEnviando(true)
     try {
       await accion()
-      navigate('/')
+      navigate(destino)
     } catch (e) {
       setError(e.message)
     } finally {
@@ -75,7 +77,7 @@ export default function Login() {
         )}
 
         <p className="text-center mt-4 mb-0">
-          ¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link>
+          ¿No tienes cuenta? <Link to="/registro" state={location.state}>Regístrate aquí</Link>
         </p>
       </div>
     </div>

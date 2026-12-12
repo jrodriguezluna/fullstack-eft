@@ -12,7 +12,7 @@ public class Producto {
     private String categoria;
     private Integer precio;
     private Integer stock;
-    private String imagen;      // ruta, ej: /uploads/JU001.jpg
+    private String imagen; 
     @Column(length = 1000)
     private String descripcion;
 

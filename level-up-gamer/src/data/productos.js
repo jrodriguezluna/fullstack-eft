@@ -2,10 +2,16 @@ import { useEffect, useState } from 'react'
 
 const placeholder = (t) => `https://placehold.co/400x300/2b1a5c/ffcc33?text=${encodeURIComponent(t)}`
 
+// Si una imagen no existe, se muestra el placeholder
+export const alFallar = (p) => (e) => {
+  e.currentTarget.onerror = null
+  e.currentTarget.src = placeholder(p.nombre)
+}
+
 // Si la BD no trae imagen o descripción, se rellenan
 const completar = (p) => ({
   ...p,
-  imagen: p.imagen || placeholder(p.nombre),
+  imagen: p.imagen || `/img/${p.codigo}.jpg`, // sin imagen en la BD → public/img/CODIGO.jpg
   descripcion: p.descripcion || `${p.nombre}.`,
 })
 

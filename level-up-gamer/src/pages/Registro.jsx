@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../context/AuthContext'
 import { regiones } from '../data/regiones'
@@ -11,6 +11,8 @@ const inicial = { nombre: '', apellido: '', email: '', telefono: '', region: '',
 export default function Registro() {
   const { registro, loginGoogle } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const destino = location.state?.desde || '/'
   const [form, setForm] = useState(inicial)
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -27,7 +29,7 @@ export default function Registro() {
     setEnviando(true)
     try {
       await accion()
-      navigate('/')
+      navigate(destino)
     } catch (e) {
       setError(e.message)
     } finally {
@@ -143,7 +145,7 @@ export default function Registro() {
         )}
 
         <p className="text-center mt-4 mb-0">
-          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión aquí</Link>
+          ¿Ya tienes cuenta? <Link to="/login" state={location.state}>Inicia sesión aquí</Link>
         </p>
       </div>
     </div>

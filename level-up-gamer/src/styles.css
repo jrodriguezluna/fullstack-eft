@@ -24,7 +24,7 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 .acceso-lado {
   flex: 1; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 2.5rem;
   color: #fff; background-color: var(--morado);
-  /* cuadrícula tipo pixel */
+  
   background-image:
     linear-gradient(rgba(255,204,51,.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,204,51,.08) 1px, transparent 1px);
@@ -45,3 +45,29 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 .acceso .form-control:focus { border-color: var(--morado); box-shadow: 0 0 0 .2rem rgba(43,26,92,.2); }
 .separador { display: flex; align-items: center; gap: .75rem; color: #6c757d; }
 .separador::before, .separador::after { content: ""; flex: 1; border-top: 1px solid #dee2e6; }
+
+/* Detalle de producto */
+.detalle { background: #fff; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 2px 12px rgba(43,26,92,.08); }
+.detalle-img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; }
+.detalle-precio { font-size: 2.25rem; font-weight: 300; margin: 0; }
+.caja-compra { border: 1px solid #dee2e6; border-radius: .75rem; padding: 1.25rem; }
+.cantidad { display: inline-flex; align-items: center; border: 1px solid #ced4da; border-radius: .5rem; }
+.cantidad button { border: 0; background: none; width: 2.25rem; height: 2.25rem; font-size: 1.25rem; color: var(--morado); }
+.cantidad button:disabled { color: #adb5bd; }
+.cantidad span { min-width: 2.25rem; text-align: center; font-weight: 700; }
+.stock-ok { color: #198754; }
+.stock-poco { color: #b35900; }
+.stock-agotado { color: #dc3545; }
+
+/* Carrito */
+.carrito-vacio, .carrito-lista, .resumen-compra { background: #fff; border-radius: .75rem; box-shadow: 0 2px 12px rgba(43,26,92,.08); }
+.carrito-vacio { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem; }
+.carrito-vacio a { font-weight: 600; }
+.carrito-icono { font-size: 2.5rem; line-height: 1; }
+.carrito-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid #eee; }
+.carrito-item:last-child { border-bottom: 0; }
+.carrito-item img { width: 80px; height: 80px; object-fit: contain; background: #fff; border-radius: .5rem; }
+.carrito-subtotal { min-width: 6.5rem; text-align: right; }
+.resumen-compra { padding: 1.25rem; }
+.resumen-titulo { padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; }
+@media (max-width: 576px) { .carrito-item { flex-wrap: wrap; } }
