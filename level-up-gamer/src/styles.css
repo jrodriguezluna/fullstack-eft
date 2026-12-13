@@ -132,3 +132,40 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 .nosotros-cta { background: #ebe8f7; color: var(--morado); }
 .nosotros-cta h2 { margin-bottom: .5rem; }
 .nosotros-cta p { color: #5c5c66; }
+
+/* Contacto */
+.contacto-encabezado { background: var(--morado); color: #fff; }
+.contacto-encabezado h1 { color: #fff; }
+.contacto-encabezado p { color: rgba(255,255,255,.78); }
+.contacto-info, .contacto-formulario {
+  background: #fff;
+  border-radius: .75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(43,26,92,.08);
+}
+.contacto-info h2, .contacto-formulario h2 { color: var(--morado); }
+.contacto-dato { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.contacto-dato-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .65rem;
+  background: #ebe8f7;
+  color: var(--morado);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.contacto-dato h3 { margin: 0 0 .2rem; color: var(--morado); font-size: 1rem; font-weight: 700; }
+.contacto-dato a { color: #5c5c66; text-decoration: none; }
+.contacto-dato a:hover { color: var(--morado); text-decoration: underline; }
+.contacto-nota { border-left: 4px solid var(--amarillo); padding: .75rem 1rem; background: #f8f7fc; color: #5c5c66; }
+.contacto-nota strong { color: var(--morado); }
+.contacto-formulario .form-control:focus, .contacto-formulario .form-select:focus {
+  border-color: var(--morado);
+  box-shadow: 0 0 0 .2rem rgba(43,26,92,.2);
+}
+@media (max-width: 576px) {
+  .contacto-info, .contacto-formulario { padding: 1.25rem; }
+}
