@@ -11,7 +11,7 @@ public class OpenApiConfig {
     public OpenAPI levelUpOpenAPI() {
         return new OpenAPI().info(new Info()
                 .title("Level-Up Gamer API")
-                .description("API de productos de la tienda Level-Up Gamer")
+                .description("API de catálogo, cuentas, pedidos, artículos y contacto de Level-Up Gamer")
                 .version("1.0"));
     }
 }

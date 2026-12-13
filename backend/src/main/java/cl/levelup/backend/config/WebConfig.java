@@ -24,6 +24,9 @@ public class WebConfig implements WebMvcConfigurer {
     // Permite llamadas directas desde Vite (localhost:5173)
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**").allowedOrigins("http://localhost:5173").allowedMethods("*");
+        registry.addMapping("/api/**")
+                .allowedOrigins("http://localhost:5173")
+                .allowedMethods("*")
+                .allowedHeaders("Authorization", "Content-Type");
     }
 }

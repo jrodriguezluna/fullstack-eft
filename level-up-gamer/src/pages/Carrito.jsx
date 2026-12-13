@@ -7,21 +7,44 @@ import { precioCLP, alFallar } from '../data/productos'
 export default function Carrito() {
   const { items, cambiar, vaciar, unidades, total } = useCarrito()
   const { usuario } = useAuth()
-  const [comprado, setComprado] = useState(false)
+  const [pedido, setPedido] = useState(null)
+  const [error, setError] = useState('')
+  const [comprando, setComprando] = useState(false)
 
-  const finalizar = () => {
-    vaciar()
-    setComprado(true)
+  const finalizar = async () => {
+    setError('')
+    setComprando(true)
+    try {
+      const respuesta = await fetch('/api/pedidos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${usuario.token}`,
+        },
+        body: JSON.stringify({
+          items: items.map(({ codigo, cantidad }) => ({ codigo, cantidad })),
+        }),
+      })
+      const datos = await respuesta.json().catch(() => ({}))
+      if (!respuesta.ok) throw new Error(datos.mensaje || 'No se pudo registrar el pedido.')
+      setPedido(datos)
+      vaciar()
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setComprando(false)
+    }
   }
 
-  // Compra finalizada
-  if (comprado) {
+  if (pedido) {
     return (
       <div className="carrito-vacio">
         <div className="carrito-icono">✅</div>
         <div className="me-auto">
           <h1 className="h5 mb-1">¡Gracias por tu compra{usuario ? `, ${usuario.nombre.split(' ')[0]}` : ''}!</h1>
-          <p className="m-0 small">Tu pedido fue registrado.</p>
+          <p className="m-0 small">
+            Pedido #{pedido.id} registrado por {precioCLP(pedido.total)}.
+          </p>
         </div>
         <Link to="/productos">Seguir comprando</Link>
       </div>
@@ -53,7 +76,10 @@ export default function Carrito() {
                   {usuario.direccion}, {usuario.comuna}, {usuario.region}
                 </p>
               )}
-              <button className="btn btn-gamer w-100" onClick={finalizar}>Finalizar compra</button>
+              {error && <div className="alert alert-danger py-2 small" role="alert">{error}</div>}
+              <button className="btn btn-gamer w-100" onClick={finalizar} disabled={comprando}>
+                {comprando ? 'Registrando pedido…' : 'Finalizar compra'}
+              </button>
             </>
           ) : (
             <>

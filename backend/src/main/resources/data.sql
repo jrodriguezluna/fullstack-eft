@@ -1,3 +1,5 @@
+UPDATE usuario SET rol = 'CLIENTE' WHERE rol IS NULL OR rol = '';
+
 INSERT IGNORE INTO producto (codigo, nombre, categoria, precio, stock, descripcion) VALUES
 ('JU001', 'Juego de aventura',   'Juegos',     39990,  10, 'Juego de aventura.'),
 ('JU002', 'Juego de carreras',   'Juegos',     29990,  8,  'Juego de carreras.'),

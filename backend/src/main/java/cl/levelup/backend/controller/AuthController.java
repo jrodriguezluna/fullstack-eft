@@ -2,18 +2,18 @@ package cl.levelup.backend.controller;
 
 import cl.levelup.backend.model.Usuario;
 import cl.levelup.backend.repository.UsuarioRepository;
+import cl.levelup.backend.security.JwtTokenService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
 @Tag(name = "Autenticación", description = "Login, registro y Google")
 public class AuthController {
 
@@ -21,15 +21,23 @@ public class AuthController {
     public record RegistroRequest(String nombre, String apellido, String email, String password,
                                   String telefono, String region, String comuna, String direccion) {}
     public record GoogleRequest(String credential) {}
+    public record AuthResponse(Long id, String nombre, String email, String proveedor, String apellido,
+                               String telefono, String region, String comuna, String direccion,
+                               String rol, String token) {}
 
     private final UsuarioRepository repo;
-    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder encoder;
+    private final JwtTokenService tokenService;
     private final RestClient http = RestClient.create();
 
     @Value("${google.client-id}")
     private String googleClientId;
 
-    public AuthController(UsuarioRepository repo) { this.repo = repo; }
+    public AuthController(UsuarioRepository repo, PasswordEncoder encoder, JwtTokenService tokenService) {
+        this.repo = repo;
+        this.encoder = encoder;
+        this.tokenService = tokenService;
+    }
 
     private boolean vacio(String s) { return s == null || s.isBlank(); }
 
@@ -38,7 +46,7 @@ public class AuthController {
     }
 
     @Operation(summary = "Registrar usuario con correo y contraseña")
-    @PostMapping("/registro")
+    @PostMapping({"/api/auth/registro", "/api/registro"})
     public ResponseEntity<Object> registro(@RequestBody RegistroRequest req) {
         if (vacio(req.nombre()) || vacio(req.apellido()) || vacio(req.email()) || vacio(req.telefono())
                 || vacio(req.region()) || vacio(req.comuna()) || vacio(req.direccion()))
@@ -58,21 +66,22 @@ public class AuthController {
         u.setRegion(req.region());
         u.setComuna(req.comuna());
         u.setDireccion(req.direccion().trim());
-        return ResponseEntity.status(201).body(repo.save(u));
+        return ResponseEntity.status(201).body(crearSesion(repo.save(u)));
     }
 
     @Operation(summary = "Iniciar sesión con correo y contraseña")
-    @PostMapping("/login")
+    @PostMapping({"/api/auth/login", "/api/login"})
     public ResponseEntity<Object> login(@RequestBody LoginRequest req) {
         if (req.email() == null || req.password() == null) return error(400, "Ingresa correo y contraseña.");
-        return repo.findByEmailIgnoreCase(req.email())
+        var usuario = repo.findByEmailIgnoreCase(req.email())
                 .filter(u -> u.getPassword() != null && encoder.matches(req.password(), u.getPassword()))
-                .<ResponseEntity<Object>>map(ResponseEntity::ok)
-                .orElse(error(401, "Correo o contraseña incorrectos."));
+                .orElse(null);
+        if (usuario == null) return error(401, "Correo o contraseña incorrectos.");
+        return ResponseEntity.ok(crearSesion(usuario));
     }
 
     @Operation(summary = "Iniciar sesión con Google", description = "Recibe el ID token (credential) que entrega el botón de Google")
-    @PostMapping("/google")
+    @PostMapping("/api/auth/google")
     @SuppressWarnings("unchecked")
     public ResponseEntity<Object> google(@RequestBody GoogleRequest req) {
         if (googleClientId == null || googleClientId.isBlank())
@@ -100,6 +109,22 @@ public class AuthController {
             nuevo.setProveedor("GOOGLE");
             return repo.save(nuevo);
         });
-        return ResponseEntity.ok(u);
+        return ResponseEntity.ok(crearSesion(u));
+    }
+
+    private AuthResponse crearSesion(Usuario usuario) {
+        return new AuthResponse(
+                usuario.getId(),
+                usuario.getNombre(),
+                usuario.getEmail(),
+                usuario.getProveedor(),
+                usuario.getApellido(),
+                usuario.getTelefono(),
+                usuario.getRegion(),
+                usuario.getComuna(),
+                usuario.getDireccion(),
+                usuario.getRol(),
+                tokenService.generar(usuario)
+        );
     }
 }

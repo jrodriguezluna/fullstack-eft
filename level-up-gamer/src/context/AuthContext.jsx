@@ -4,7 +4,12 @@ const AuthContext = createContext()
 export const useAuth = () => useContext(AuthContext)
 
 const leer = () => {
-  try { return JSON.parse(localStorage.getItem('usuario')) } catch { return null }
+  try {
+    const usuario = JSON.parse(localStorage.getItem('usuario'))
+    return usuario?.token ? usuario : null
+  } catch {
+    return null
+  }
 }
 
 async function post(url, body) {
@@ -28,7 +33,7 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => setUsuario(await post('/api/auth/login', { email, password }))
   const loginGoogle = async (credential) => setUsuario(await post('/api/auth/google', { credential }))
-  const registro = async (nombre, email, password) => setUsuario(await post('/api/auth/registro', { nombre, email, password }))
+  const registro = async (datos) => setUsuario(await post('/api/auth/registro', datos))
   const logout = () => setUsuario(null)
 
   return (

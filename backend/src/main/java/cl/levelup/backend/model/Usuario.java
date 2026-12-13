@@ -20,6 +20,8 @@ public class Usuario {
     private String region;
     private String comuna;
     private String direccion;
+    @Column(nullable = false, length = 20)
+    private String rol = "CLIENTE";
 
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
@@ -40,4 +42,6 @@ public class Usuario {
     public void setComuna(String comuna) { this.comuna = comuna; }
     public String getDireccion() { return direccion; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
+    public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
 }
