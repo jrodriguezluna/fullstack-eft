@@ -12,8 +12,8 @@ import Admin from './pages/admin/Admin'
 import Cuenta from './pages/Cuenta'
 import Nosotros from './pages/Nosotros'
 import Contacto from './pages/Contacto'
-
-const pendientes = { blogs: 'Blogs' }
+import Blogs from './pages/Blogs'
+import BlogDetalle from './pages/BlogDetalle'
 
 export default function App() {
   return (
@@ -30,10 +30,9 @@ export default function App() {
           <Route path="/cuenta" element={<Cuenta  />} />
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:id" element={<BlogDetalle />} /> 
           <Route path="/admin/*" element={<Admin />} />
-          {Object.entries(pendientes).map(([ruta, titulo]) => (
-            <Route key={ruta} path={'/' + ruta} element={<EnConstruccion titulo={titulo} />} />
-          ))}
           <Route path="*" element={<EnConstruccion titulo="Página no encontrada" />} />
         </Routes>
       </main>

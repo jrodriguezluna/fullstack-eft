@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext'
 import AdminResumen from './AdminResumen'
 import AdminProductos from './AdminProductos'
 import AdminUsuarios from './AdminUsuarios'
+import AdminBlogs from './AdminBlogs'
 
 export default function Admin() {
   const { usuario } = useAuth()
@@ -30,6 +31,7 @@ export default function Admin() {
         <li className="nav-item"><NavLink end to="/admin" className="nav-link">Resumen</NavLink></li>
         <li className="nav-item"><NavLink to="/admin/productos" className="nav-link">Productos</NavLink></li>
         <li className="nav-item"><NavLink to="/admin/usuarios" className="nav-link">Usuarios</NavLink></li>
+        <li className="nav-item"><NavLink to="/admin/blogs" className="nav-link">Blog</NavLink></li>
       </ul>
 
       <Routes>
@@ -37,6 +39,7 @@ export default function Admin() {
         <Route path="productos" element={<AdminProductos />} />
         <Route path="usuarios" element={<AdminUsuarios />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
+        <Route path="blogs" element={<AdminBlogs />} />
       </Routes>
     </>
   )

@@ -169,3 +169,24 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 @media (max-width: 576px) {
   .contacto-info, .contacto-formulario { padding: 1.25rem; }
 }
+
+/* Blog */
+.blog-etiqueta { background: var(--morado); color: var(--amarillo); font-weight: 600; }
+.blog-chip { border: 1px solid #cfcbe3; background: #fff; color: var(--morado); border-radius: 999px; padding: .3rem .9rem; font-weight: 600; }
+.blog-chip:hover { border-color: var(--morado); }
+.blog-chip.activo { background: var(--morado); border-color: var(--morado); color: var(--amarillo); }
+.blog-tarjeta, .blog-destacado { background: #fff; border-radius: .75rem; overflow: hidden; box-shadow: 0 2px 12px rgba(43,26,92,.08); }
+.blog-tarjeta { display: flex; flex-direction: column; height: 100%; }
+.blog-tarjeta-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.25rem 1.25rem; }
+.blog-tarjeta a, .blog-destacado h2 a { color: var(--morado); text-decoration: none; }
+.blog-tarjeta a:hover, .blog-destacado h2 a:hover { text-decoration: underline; }
+.blog-imagen, .blog-sin-imagen { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.blog-destacado .blog-imagen, .blog-destacado .blog-sin-imagen { height: 100%; min-height: 240px; aspect-ratio: auto; }
+.blog-sin-imagen { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--morado), #4a2f94); }
+.blog-sin-imagen span { color: var(--amarillo); font-family: 'Chakra Petch', sans-serif; font-size: 1.4rem; letter-spacing: .05em; text-transform: uppercase; opacity: .9; }
+.blog-articulo { max-width: 800px; }
+.blog-portada { border-radius: .75rem; max-height: 420px; }
+.blog-consejo { background: #fff8e0; border-left: 4px solid var(--amarillo); border-radius: .5rem; padding: 1rem 1.25rem; }
+.blog-miniatura { width: 96px; flex: none; border-radius: .5rem; overflow: hidden; }
+.blog-miniatura .blog-sin-imagen span { font-size: .65rem; text-align: center; padding: 0 .25rem; }
+.blog-seccion-form { background: #f8f7fc; border: 1px solid #e6e3f2; border-radius: .5rem; padding: .75rem; margin-bottom: .75rem; }

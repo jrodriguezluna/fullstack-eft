@@ -12,6 +12,17 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import cl.levelup.backend.common.ApiException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Map;
+import java.util.UUID;
 
 import java.util.List;
 
@@ -19,6 +30,12 @@ import java.util.List;
 @RequestMapping("/api/blogs")
 public class BlogController {
     private final BlogService service;
+
+    private static final Map<String, String> EXTENSIONES = Map.of(
+        "image/jpeg", ".jpg", "image/png", ".png", "image/webp", ".webp", "image/gif", ".gif");
+
+    @Value("${app.uploads.dir:uploads}")
+    private String uploadsDir;
 
     public BlogController(BlogService service) {
         this.service = service;
@@ -37,6 +54,19 @@ public class BlogController {
     @PostMapping
     public ResponseEntity<BlogResponse> crear(@Valid @RequestBody BlogRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crear(request));
+    }
+
+    @PostMapping(value = "/imagen", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Map<String, String> subirImagen(@RequestParam("archivo") MultipartFile archivo) throws IOException {
+        String extension = archivo.getContentType() == null ? null : EXTENSIONES.get(archivo.getContentType());
+        if (archivo.isEmpty() || extension == null) {
+         throw new ApiException(HttpStatus.BAD_REQUEST, "El archivo debe ser una imagen JPG, PNG, WEBP o GIF");
+        }
+        Path carpeta = Paths.get(uploadsDir);
+        Files.createDirectories(carpeta);
+        String nombre = "blog-" + UUID.randomUUID() + extension;
+        Files.copy(archivo.getInputStream(), carpeta.resolve(nombre));
+        return Map.of("url", "/uploads/" + nombre);
     }
 
     @PutMapping("/{id}")
