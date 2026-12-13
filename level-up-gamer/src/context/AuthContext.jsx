@@ -35,9 +35,10 @@ export function AuthProvider({ children }) {
   const loginGoogle = async (credential) => setUsuario(await post('/api/auth/google', { credential }))
   const registro = async (datos) => setUsuario(await post('/api/auth/registro', datos))
   const logout = () => setUsuario(null)
+  const actualizarUsuario = (datos) => setUsuario((u) => ({ ...u, ...datos })) // conserva el token
 
   return (
-    <AuthContext.Provider value={{ usuario, login, loginGoogle, registro, logout }}>
+    <AuthContext.Provider value={{ usuario, login, loginGoogle, registro, logout, actualizarUsuario }}>
       {children}
     </AuthContext.Provider>
   )

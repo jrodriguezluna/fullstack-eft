@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -44,8 +45,23 @@ public class UsuarioController {
         return service.modificar(id, request, esAdmin);
     }
 
+    @PatchMapping("/{id}/rol")
+    public UsuarioResponse cambiarRol(
+            @PathVariable Long id,
+            @Valid @RequestBody RolRequest request,
+            Authentication authentication
+    ) {
+        if (authentication.getName().equals(String.valueOf(id))) {
+            throw new ApiException(HttpStatus.CONFLICT, "No puedes cambiar el rol de tu propia cuenta");
+        }
+        return service.cambiarRol(id, request.rol());
+    }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id, Authentication authentication) {
+        if (authentication.getName().equals(String.valueOf(id))) {
+            throw new ApiException(HttpStatus.CONFLICT, "No puedes eliminar tu propia cuenta");
+        }
         service.eliminar(id);
         return ResponseEntity.noContent().build();
     }

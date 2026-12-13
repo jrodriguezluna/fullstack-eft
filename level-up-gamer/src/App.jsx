@@ -8,6 +8,8 @@ import Carrito from './pages/Carrito'
 import EnConstruccion from './pages/EnConstruccion'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
+import Admin from './pages/admin/Admin'
+import Cuenta from './pages/Cuenta'
 
 const pendientes = { nosotros: 'Nosotros', blogs: 'Blogs', contacto: 'Contacto'}
 
@@ -23,6 +25,8 @@ export default function App() {
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
+          <Route path="/cuenta" element={<Cuenta  />} />
+          <Route path="/admin/*" element={<Admin />} />
           {Object.entries(pendientes).map(([ruta, titulo]) => (
             <Route key={ruta} path={'/' + ruta} element={<EnConstruccion titulo={titulo} />} />
           ))}

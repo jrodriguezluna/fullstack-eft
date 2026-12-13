@@ -76,6 +76,14 @@ public class UsuarioService {
     }
 
     @Transactional
+    public UsuarioResponse cambiarRol(Long id, String rol) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+        usuario.setRol(rol);
+        return UsuarioResponse.from(usuarioRepository.saveAndFlush(usuario));
+    }
+
+    @Transactional
     public void eliminar(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));

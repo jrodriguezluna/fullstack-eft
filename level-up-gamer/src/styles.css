@@ -71,3 +71,20 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 .resumen-compra { padding: 1.25rem; }
 .resumen-titulo { padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; }
 @media (max-width: 576px) { .carrito-item { flex-wrap: wrap; } }
+
+/* Admin */
+.admin-link { color: var(--amarillo) !important; font-weight: 700; }
+.admin-tabs .nav-link { color: var(--morado); font-weight: 600; }
+.admin-tabs .nav-link.active { color: var(--morado); border-bottom: 3px solid var(--amarillo); }
+.panel { background: #fff; border-radius: .75rem; box-shadow: 0 2px 12px rgba(43,26,92,.08); padding: 1.25rem; }
+.kpi { display: flex; flex-direction: column; gap: .15rem; background: #fff; border-radius: .75rem; border-left: 4px solid var(--amarillo); box-shadow: 0 2px 12px rgba(43,26,92,.08); padding: 1rem 1.25rem; height: 100%; }
+.kpi-etiqueta { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #6c757d; }
+.kpi-valor { font-family: 'Chakra Petch', sans-serif; font-size: 1.7rem; color: var(--morado); }
+.barra { height: .55rem; background: #e9e7f3; border-radius: 999px; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--morado); border-radius: 999px; }
+.miniatura { width: 48px; height: 48px; object-fit: contain; background: #fff; border: 1px solid #eee; border-radius: .5rem; }
+.miniatura.grande { width: 96px; height: 96px; flex: none; }
+.tabla-admin th { white-space: nowrap; }
+.tabla-admin th button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; }
+.pedido-detalle { border: 1px solid #eee; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .5rem; }
+.pedido-detalle summary { cursor: pointer; }

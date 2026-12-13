@@ -21,7 +21,8 @@ export default function Navbar() {
           <Link className="btn btn-gamer" to="/carrito">Carrito ({unidades})</Link>
           {usuario ? (
             <>
-              <span className="text-white">Hola, {usuario.nombre.split(' ')[0]}</span>
+              {usuario.rol === 'ADMIN' && <NavLink className="nav-link admin-link" to="/admin">Panel admin</NavLink>}
+              <NavLink className="nav-link" to="/cuenta" title="Mi cuenta">Hola, {usuario.nombre.split(' ')[0]}</NavLink>
               <button className="btn btn-link nav-link" onClick={logout}>Cerrar sesión</button>
             </>
           ) : (
