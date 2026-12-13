@@ -88,3 +88,47 @@ h1, h2, h5, .marca { font-family: 'Chakra Petch', sans-serif; }
 .tabla-admin th button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; }
 .pedido-detalle { border: 1px solid #eee; border-radius: .5rem; padding: .6rem .8rem; margin-bottom: .5rem; }
 .pedido-detalle summary { cursor: pointer; }
+
+/* Nosotros */
+.nosotros-portada { background: var(--morado); color: #fff; }
+.nosotros-etiqueta {
+  display: inline-block;
+  color: var(--amarillo);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.nosotros-portada h1 { color: #fff; }
+.nosotros-portada .lead { color: rgba(255,255,255,.78); max-width: 42rem; }
+.nosotros-imagen-wrap { min-height: 280px; background: #fff; }
+.nosotros-imagen-wrap img { width: 100%; height: 100%; min-height: 280px; object-fit: contain; }
+.nosotros-panel {
+  height: 100%;
+  background: #fff;
+  border-radius: .75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(43,26,92,.08);
+  border-top: 4px solid var(--amarillo);
+}
+.nosotros-panel h2 { color: var(--morado); margin: .75rem 0; }
+.nosotros-panel p { color: #5c5c66; margin: 0; }
+.nosotros-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--morado);
+  color: var(--amarillo);
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+}
+.nosotros-valores { background: #fff; box-shadow: 0 2px 12px rgba(43,26,92,.08); }
+.nosotros-valores h2 { color: var(--morado); }
+.nosotros-valores strong { color: var(--morado); font-family: 'Chakra Petch', sans-serif; }
+.nosotros-valores p { color: #6c757d; }
+.nosotros-valor-imagen { display: block; width: 100%; height: 180px; object-fit: contain; background: #f8f8fb; border-radius: .5rem; margin-bottom: 1rem; }
+.nosotros-cta { background: #ebe8f7; color: var(--morado); }
+.nosotros-cta h2 { margin-bottom: .5rem; }
+.nosotros-cta p { color: #5c5c66; }

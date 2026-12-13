@@ -10,8 +10,9 @@ import Login from './pages/Login'
 import Registro from './pages/Registro'
 import Admin from './pages/admin/Admin'
 import Cuenta from './pages/Cuenta'
+import Nosotros from './pages/Nosotros'
 
-const pendientes = { nosotros: 'Nosotros', blogs: 'Blogs', contacto: 'Contacto'}
+const pendientes = { blogs: 'Blogs', contacto: 'Contacto'}
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/cuenta" element={<Cuenta  />} />
+          <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/admin/*" element={<Admin />} />
           {Object.entries(pendientes).map(([ruta, titulo]) => (
             <Route key={ruta} path={'/' + ruta} element={<EnConstruccion titulo={titulo} />} />
